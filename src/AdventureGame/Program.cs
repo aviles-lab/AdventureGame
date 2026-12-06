@@ -23,12 +23,15 @@ public class Program
         gallery.PlaceItem(copperRing);
         archive.PlaceItem(brassToken);
 
+        Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
+        gallery.PlaceItem(lamp);
+
         Player player = new Player(entrance);
 
         Console.WriteLine("Adventure Game — Movement Lab");
         Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item>, {DROP} <item>, {INVENTORY}, {QUIT}.");
 
-        ShowRoom(player.CurrentRoom);
+        ShowRoom(player);
 
         IReadOnlyList<ICommand> commands = new ICommand[]
         {
@@ -36,7 +39,8 @@ public class Program
             new LookCommand(),
             new TakeCommand(),
             new DropCommand(),
-            new InventoryCommand()
+            new InventoryCommand(),
+            new UseCommand()
         };
 
         while (true)
@@ -82,13 +86,17 @@ public class Program
                 continue;
             }
 
-            bool safeRetreat = verb == GO && target == player.ReturnDirection;
-
-            if (!player.CurrentRoom.IsLit && !safeRetreat)
+            if (!HasLight(player))
             {
-                Console.WriteLine(selected.DescribeInterruptedAttempt());
-                Console.WriteLine("A Grue devours you. You have been defeated.");
-                break;
+                bool safeRetreat = verb == GO && target == player.ReturnDirection;
+                bool safeLampReactivation =    verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+
+                if (!safeRetreat && !safeLampReactivation)
+                {
+                    Console.WriteLine(selected.DescribeInterruptedAttempt());
+                    Console.WriteLine("A Grue devours you. You have been defeated.");
+                    break;
+                }
             }
 
             selected.Execute(player, target);
@@ -100,25 +108,32 @@ public class Program
         return input?.Trim().ToUpperInvariant() ?? QUIT;
     }
 
-    public static void ShowRoom(Room room)
+    public static void ShowRoom(Player player)
     {
-        if (!room.IsLit)
+        if (!HasLight(player))
         {
             Console.WriteLine("It is dark. You cannot see the room or its contents.");
             return;
         }
 
+        Room room = player.CurrentRoom;
         Console.WriteLine($"{room.Name}: {room.Description}");
-        Console.WriteLine("Items: " + (room.Items.Count == 0 ? "(none)" : string.Join(", ", room.Items.Select(item => item.Name))));
         Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
         Console.WriteLine($"  {SOUTH}: {room.South?.Name ?? "(none)"}");
         Console.WriteLine($"   {EAST}: {room.East?.Name ?? "(none)"}");
         Console.WriteLine($"   {WEST}: {room.West?.Name ?? "(none)"}");
+
+        if (room.Items.Count == 0)
+        {
+            Console.WriteLine("  Items: (none)");
+        }
+        else
+        {
+            string itemList = string.Join(", ", room.Items.Select(item => item.Name));
+            Console.WriteLine($"  Items: {itemList}");
+        }
     }
 
-    public const string TAKE = "TAKE";
-    public const string DROP = "DROP";
-    public const string INVENTORY = "INVENTORY";
     public static void ShowInventory(Player player)
     {
         if (player.Inventory.Count == 0)
@@ -135,32 +150,6 @@ public class Program
         }
     }
 
-    private static string DescribeGrueEncounter(string command)
-    {
-        if (command == GO)
-        {
-            return "You rush blindly ahead and stumble upon an angry woken-up beast.";
-        }
-
-        if (command == INVENTORY)
-        {
-            return "You rummage through your belongings looking for something, but something else finds you first.";
-        }
-
-        if (command == DROP)
-        {
-            return "You drop one of your belongings. The sound it makes echoes and serves as a beacon for the thing that lurks in the darkness.";
-        }
-
-        if (command == TAKE)
-        {
-            return "You reach into the blackness. Something reaches back.";
-        }
-
-        // if (command == LOOK)
-        return "As you look into the darkness, the darkness stares back at you.";
-    }
-
     private static ICommand? FindCommand(string verb, IReadOnlyList<ICommand> commands)
     {
         foreach (ICommand candidate in commands)
@@ -172,5 +161,13 @@ public class Program
         }
 
         return null;
+    }
+
+    public static bool HasLight(Player player)
+    {
+        Room room = player.CurrentRoom;
+        return room.IsLit ||
+            player.Inventory.OfType<Lamp>().Any(lamp => lamp.IsOn) ||
+            room.Items.OfType<Lamp>().Any(lamp => lamp.IsOn);
     }
 }

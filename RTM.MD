@@ -63,3 +63,17 @@ Observed verification on .NET 8: 37 xUnit tests and 6 console scenarios passed.
 | AGB-NFR-001–003 | Verb lookup, per-command syntax checks, preserved domain errors | Partial at this checkpoint |
 | AGB-NFR-006 | `ICommand.DescribeInterruptedAttempt` implementations | Implemented at this checkpoint |
 | AGB-NFR-005 | Existing C# application and xUnit solution | Implemented at this checkpoint |
+
+## Lesson 05
+
+Observed verification on .NET 8: 46 xUnit tests and 3 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-002, AGB-FR-005 | `HasLight`, `ShowRoom(Player)`, GO/LOOK display calls | Implemented at this checkpoint |
+| AGB-FR-006 | Inline reactivation exception and centralized *Grue* branch | Implemented at this checkpoint |
+| AGB-FR-007 | `Lamp.Toggle`, `Player.FindItem`, `UseCommand` | Implemented at this checkpoint |
+| AGB-FR-008-011; AGB-RULE-001-003 | Inherited transfer methods and one *Lamp* instance | Implemented at this checkpoint |
+| AGB-FR-012-013; AGB-RULE-004-005 | USE grammar and *Lamp*‑specific operation | Partial at this checkpoint |
+| AGB-NFR-002-003, AGB-NFR-006 | USE feedback and `DescribeInterruptedAttempt` | Partial at this checkpoint |
+| AGB-NFR-005 | Existing application and test solution | Partial at this checkpoint |

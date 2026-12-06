@@ -70,4 +70,10 @@ public class Player
     }
 
     public string? ReturnDirection { get; private set; }
+
+    public Item? FindItem(string itemName)
+    {
+        return _inventory.Find(item =>
+            string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+    }
 }
