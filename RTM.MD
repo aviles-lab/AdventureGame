@@ -137,3 +137,23 @@ Observed verification on .NET 8: 85 xUnit tests and 1 console scenarios passed.
 | AGB-RULE-003–005 | Player and Goblin state transitions; base fallback and overrides | Implemented at this checkpoint |
 | AGB-NFR-002–004 | USE feedback; automated and manual scenarios | Partial at this checkpoint |
 | AGB-NFR-005 | Cumulative source and build instructions | Partial at this checkpoint |
+
+## Lesson 10
+
+Observed verification on .NET 8: 96 xUnit tests and 2 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-021 | `TreasureChest`, `Room.PlaceChest`, Inner Hall setup | Implemented at this checkpoint |
+| AGB-FR-022 | `TreasureChest.TryOpen`, `Room.PlaceItem`, inherited TAKE | Implemented at this checkpoint |
+| AGB-FR-023 | `Player.Carries(treasure)` in `Program.Main` | Implemented at this checkpoint |
+| AGB-FR-014, AGB-FR-015, AGB-FR-016 | `IOpenable`, Door, TreasureChest, OpenCommand | Implemented at this checkpoint |
+| AGB-FR-009–011 | `Room.Items`, `Player.TryTake`, `Player.Inventory` | Implemented at this checkpoint |
+| AGB-RULE-001–003 | Contained reference, Room collection, Player inventory | Implemented at this checkpoint |
+| AGB-RULE-004–005 | `IOpenable` shared capability with distinct implementations | Implemented at this checkpoint |
+| AGB-FR-005–006 | Existing Grue check and guarded `ShowRoom(Player)` | Implemented at this checkpoint |
+| AGB-FR-020; AGB-FR-024 | Inherited Goblin and Program defeat path | Implemented at this checkpoint |
+| AGB-FR-025 | Existing QUIT branch | Implemented at this checkpoint |
+| AGB-NFR-002–003 | OPEN error and success feedback | Implemented at this checkpoint |
+| AGB-NFR-004 | Full winning route and separate Grue/Goblin/QUIT paths | Partial at this checkpoint |
+| AGB-NFR-005 | Existing solution plus build/run commands | Partial at this checkpoint |
