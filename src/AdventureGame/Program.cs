@@ -37,6 +37,11 @@ public class Program
         Lever lever = new Lever("Lever", storage, workshop, NORTH);
         storage.PlaceLever(lever);
 
+        Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
+        workshop.Connect(EAST, innerHall);
+        Goblin goblin = new Goblin("Goblin", EAST);
+        workshop.PlaceGoblin(goblin);
+
         Player player = new Player(entrance);
 
         Console.WriteLine("Adventure Game — Movement Lab");
@@ -99,20 +104,30 @@ public class Program
                 continue;
             }
 
+            bool interrupted = false;
             if (!HasLight(player))
             {
                 bool safeRetreat = verb == GO && target == player.ReturnDirection;
-                bool safeLampReactivation =    verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
+                bool safeLampReactivation = verb == USE && player.FindItem(target) is Lamp p_lamp && !p_lamp.IsOn;
 
                 if (!safeRetreat && !safeLampReactivation)
                 {
                     Console.WriteLine(selected.DescribeInterruptedAttempt());
                     Console.WriteLine("A Grue devours you. You have been defeated.");
-                    break;
+                    player.Defeat();
+                    interrupted = true;
                 }
             }
 
-            selected.Execute(player, target);
+            if (!interrupted)
+            {
+                selected.Execute(player, target);
+            }
+
+            if (player.IsDefeated)
+            {
+                break;
+            }
         }
     }
 
@@ -160,6 +175,11 @@ public class Program
         {
             string state = lever.IsActivated ? "activated" : "inactive";
             Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+        }
+
+        foreach (Goblin goblin in room.Goblins)
+        {
+            Console.WriteLine($"  Creature: {goblin.Name}");
         }
     }
 

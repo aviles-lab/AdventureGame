@@ -107,3 +107,18 @@ Observed verification on .NET 8: 63 xUnit tests and 2 console scenarios passed.
 | AGB-RULE-001; AGB-RULE-003 | Lever placement guard, derived `IsActivated`, persistent Room links | Implemented at this checkpoint |
 | AGB-RULE-004; AGB-NFR-002–003 | INTERACT syntax and unsupported-target feedback | Partial at this checkpoint |
 | AGB-NFR-005 | Existing source project, tests, and run instructions | Partial at this checkpoint |
+
+## Lesson 08
+
+Observed verification on .NET 8: 74 xUnit tests and 2 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-018 | `Room.Goblins`, `PlaceGoblin`, Workshop Goblin | Partial at this checkpoint |
+| AGB-FR-019 | `Goblin.GuardedDirection`, `FindGuard` | Partial at this checkpoint |
+| AGB-FR-020 | `Player.ReceiveGoblinAttack`, `Goblin.TryBlockPassage` | Partial at this checkpoint |
+| AGB-FR-003–004 | Door-aware, Goblin-aware `Player.TryMove` | Implemented at this checkpoint |
+| AGB-FR-024 | `Player.IsDefeated`, Program post-command termination | Implemented at this checkpoint |
+| AGB-FR-005–006; AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Implemented at this checkpoint |
+| AGB-RULE-003; AGB-NFR-002–003 | Player condition and clear encounter messages | Partial at this checkpoint |
+| AGB-NFR-005 | Existing source project, test project, and run instructions | Partial at this checkpoint |
