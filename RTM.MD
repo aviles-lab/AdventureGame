@@ -35,3 +35,16 @@ Observed verification on .NET 8: 32 xUnit tests and 2 console scenarios passed.
 | AGB-NFR-001 | Console command loop | Implemented at this checkpoint |
 | AGB-NFR-002 | `TryTake`, `TryDrop`, console messages | Partial at this checkpoint |
 | AGB-NFR-003 | Input and target checks, EOF handling | Partial at this checkpoint |
+
+## Lesson 03
+
+Observed verification on .NET 8: 35 xUnit tests and 8 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-005 | `Room.IsLit` and guarded `ShowRoom` | Partial at this checkpoint |
+| AGB-FR-006 | `Player.ReturnDirection`, Grue phase before domain effects | Partial at this checkpoint |
+| AGB-FR-003–004 | Existing `Player.TryMove` with return tracking | Partial at this checkpoint |
+| AGB-FR-024 | Grue defeat exits the command loop | Partial at this checkpoint |
+| AGB-FR-002 | Lit-room `ShowRoom`, guarded dark displays | Partial at this checkpoint |
+| AGB-NFR-006 | `DescribeGrueEncounter` with command-sensitive text | Implemented at this checkpoint |

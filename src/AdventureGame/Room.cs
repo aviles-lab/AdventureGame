@@ -15,8 +15,13 @@ public class Room
     public Room? East { get; private set; }
     public Room? West { get; private set; }
 
-    public Room(string name, string description)
+    public bool IsLit { get; }
+
+    public Room(string name, string description) : this(name, description, true) { }
+
+    public Room(string name, string description, bool isLit)
     {
+        IsLit = isLit;
         Name = name;
         Description = description;
     }
