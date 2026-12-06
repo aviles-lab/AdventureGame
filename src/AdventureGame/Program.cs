@@ -43,6 +43,7 @@ public class Program
         Room pantry = new Room("Pantry", "Shelves of empty clay jars.");
         storage.Connect(SOUTH, pantry);
         storage.AttachDoor(SOUTH, new Door("Wooden Door"));
+        pantry.PlaceItem(new Lamp("Spare Lamp", "A small backup oil lamp."));
 
         Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
         Lever lever = new Lever("Lever", storage, workshop, NORTH);
