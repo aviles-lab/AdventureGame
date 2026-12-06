@@ -33,6 +33,10 @@ public class Program
         archive.PlaceItem(ironKey);
         gallery.AttachDoor(EAST, ironDoor);
 
+        Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
+        Lever lever = new Lever("Lever", storage, workshop, NORTH);
+        storage.PlaceLever(lever);
+
         Player player = new Player(entrance);
 
         Console.WriteLine("Adventure Game — Movement Lab");
@@ -48,7 +52,8 @@ public class Program
             new DropCommand(),
             new InventoryCommand(),
             new UseCommand(),
-            new OpenCommand()
+            new OpenCommand(),
+            new InteractCommand()
         };
 
         while (true)
@@ -149,6 +154,12 @@ public class Program
                 string state = door.IsOpen ? "open" : door.IsLocked ? "locked" : "closed";
                 Console.WriteLine($"  {direction} door: {door.Name} ({state})");
             }
+        }
+
+        foreach (Lever lever in room.Levers)
+        {
+            string state = lever.IsActivated ? "activated" : "inactive";
+            Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
         }
     }
 

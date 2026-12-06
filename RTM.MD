@@ -93,3 +93,17 @@ Observed verification on .NET 8: 55 xUnit tests and 3 console scenarios passed.
 | AGB-RULE-004 | `OpenCommand` ordinary target lookup and Door failures | Partial at this checkpoint |
 | AGB-NFR-002–003, AGB-NFR-006 | OPEN feedback, grammar and interrupted-attempt narration | Partial at this checkpoint |
 | AGB-NFR-005 | Existing source and test projects | Partial at this checkpoint |
+
+## Lesson 07
+
+Observed verification on .NET 8: 63 xUnit tests and 2 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-017 | Lever, `Room.PlaceLever`, `InteractCommand` | Implemented at this checkpoint |
+| AGB-FR-001–004 | Workshop, validated reciprocal `Room.Connect`, inherited `TryMove` | Implemented at this checkpoint |
+| AGB-FR-002; AGB-FR-005 | Guarded `ShowRoom(Player)` with Lever status | Implemented at this checkpoint |
+| AGB-FR-006; AGB-NFR-006 | Inherited central hazard and new interrupted INTERACT narration | Implemented at this checkpoint |
+| AGB-RULE-001; AGB-RULE-003 | Lever placement guard, derived `IsActivated`, persistent Room links | Implemented at this checkpoint |
+| AGB-RULE-004; AGB-NFR-002–003 | INTERACT syntax and unsupported-target feedback | Partial at this checkpoint |
+| AGB-NFR-005 | Existing source project, tests, and run instructions | Partial at this checkpoint |
