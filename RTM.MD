@@ -48,3 +48,18 @@ Observed verification on .NET 8: 35 xUnit tests and 8 console scenarios passed.
 | AGB-FR-024 | Grue defeat exits the command loop | Partial at this checkpoint |
 | AGB-FR-002 | Lit-room `ShowRoom`, guarded dark displays | Partial at this checkpoint |
 | AGB-NFR-006 | `DescribeGrueEncounter` with command-sensitive text | Implemented at this checkpoint |
+
+## Lesson 04
+
+Observed verification on .NET 8: 37 xUnit tests and 6 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-001–004 | Inherited Room/Player operations; GO and LOOK command classes | Partial at this checkpoint |
+| AGB-FR-005–006 | Inherited lighting and return direction; centralized Grue branch | Partial at this checkpoint |
+| AGB-FR-008–011; AGB-RULE-001–003 | Player inventory and transfers delegated by TAKE/DROP | Implemented at this checkpoint |
+| AGB-FR-024 | Existing Grue termination in `Program.Main` | Partial at this checkpoint |
+| AGB-FR-025 | `QUIT` retained in `Program.Main` | Implemented at this checkpoint |
+| AGB-NFR-001–003 | Verb lookup, per-command syntax checks, preserved domain errors | Partial at this checkpoint |
+| AGB-NFR-006 | `ICommand.DescribeInterruptedAttempt` implementations | Implemented at this checkpoint |
+| AGB-NFR-005 | Existing C# application and xUnit solution | Implemented at this checkpoint |
