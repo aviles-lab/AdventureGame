@@ -1,6 +1,45 @@
 # Requirement Traceability Matrix
 
-Cumulative verification and requirement coverage for the COMP2400 GDD.
+Source: COMP2400 Game Design Document v1.7.0. Section numbers in the evidence column refer to the baseline demonstration in the GDD. Automated test classes are under `tests/AdventureGame.Tests`.
+
+| Requirement ID | Status | Implementation | Evidence | Notes |
+|---|---|---|---|---|
+| AGB-FR-001 | Implemented | Program.Main; Room.Connect | RoomConnectionTests; 9.1 | Dungeon Rooms |
+| AGB-FR-002 | Implemented | Program.ShowRoom; LookCommand | DoorTests; 9.1 | Room Description |
+| AGB-FR-003 | Implemented | Player.TryMove; GoCommand | PlayerTests; 9.1 | Movement |
+| AGB-FR-004 | Implemented | Player.TryMove; GoCommand | PlayerTests, DoorTests; 9.1 | Invalid Movement |
+| AGB-FR-005 | Implemented | Program.HasLight; Program.ShowRoom | DarknessStateTests, LampTests; 9.2 | Dark Rooms |
+| AGB-FR-006 | Implemented | Program.Main; Player.ReturnDirection; ICommand.DescribeInterruptedAttempt | GrueCommandTests; 9.2 | Grue Hazard |
+| AGB-FR-007 | Implemented | Lamp.TryUse; Program.HasLight; UseCommand | LampTests, ItemUseTests; 9.2 | Lamp Effect |
+| AGB-FR-008 | Implemented | Room.Items; Room.PlaceItem | ItemTests; 9.1 | Room Items |
+| AGB-FR-009 | Implemented | Player.TryTake; TakeCommand | TakeTests; 9.1 | Take Item |
+| AGB-FR-010 | Implemented | Player.Inventory; Program.ShowInventory | TakeTests, GrueCommandTests; 9.1 | Inventory |
+| AGB-FR-011 | Implemented | Player.TryDrop; DropCommand | TakeTests; 9.1 | Drop Item |
+| AGB-FR-012 | Implemented | UseCommand.Execute; Player.FindItem | LampTests, ItemUseTests; 9.4 | Use Item |
+| AGB-FR-013 | Implemented | Item.TryUse; Lamp; Potion; Weapon | ItemUseTests; 9.1 and 9.4 | Different Item Behavior |
+| AGB-FR-014 | Implemented | Door; TreasureChest; Player.TryMove | DoorTests, TreasureChestTests; 9.1 | Locked Objects |
+| AGB-FR-015 | Implemented | Door.TryOpen; TreasureChest.TryOpen | DoorTests, TreasureChestTests; 9.4 | Compatible Keys |
+| AGB-FR-016 | Implemented | IOpenable; Room.FindOpenable; OpenCommand | DoorTests, TreasureChestTests; 9.4 | Openable Objects |
+| AGB-FR-017 | Implemented | IInteractable; InteractCommand; Lever | InteractableTests, LeverTests; 9.1 and 9.4 | Interaction |
+| AGB-FR-018 | Implemented | Room.Goblins; Room.PlaceGoblin | GoblinTests; 9.1 | Room Creatures |
+| AGB-FR-019 | Implemented | Goblin; Player.TryMove; Program.Main | GoblinTests, GrueCommandTests; 9.2 and 9.3 | Creature Behavior |
+| AGB-FR-020 | Implemented | Goblin; Player.ReceiveGoblinAttack; Weapon.TryUse | GoblinTests, ItemUseTests; 9.3 | Creature Consequences |
+| AGB-FR-021 | Implemented | Program.Main; Room.PlaceChest; TreasureChest | TreasureChestTests; 9.1 | Treasure Chest |
+| AGB-FR-022 | Implemented | TreasureChest.TryOpen; Room.PlaceItem | TreasureChestTests; 9.1 | Treasure Access |
+| AGB-FR-023 | Implemented | Player.Carries; Program.Main | GrueCommandTests: Treasure_LockedThenReleasedAndTakenEndsGameInVictory; 9.1 | Victory |
+| AGB-FR-024 | Implemented | Player.Defeat; Player.IsDefeated; Program.Main | GoblinTests, GrueCommandTests; 9.2 and 9.3 | Defeat |
+| AGB-FR-025 | Implemented | Program.Main QUIT branch | InputTests; 9.6 | Quit |
+| AGB-RULE-001 | Implemented | Program.Main; Player; Room; TreasureChest | TakeTests, TreasureChestTests; 9.5 | Object Location |
+| AGB-RULE-002 | Implemented | Player.TryTake; Player.TryDrop | TakeTests; 9.5 | Inventory Transfer |
+| AGB-RULE-003 | Implemented | Room; Door; Lever; Weapon; Player | GrueCommandTests; 9.5 | State Changes Persist |
+| AGB-RULE-004 | Implemented | IOpenable; IInteractable; Item.TryUse | InteractableTests, ItemUseTests; 9.4 | Capability Differences |
+| AGB-RULE-005 | Implemented | Item.TryUse; Lamp.TryUse; Potion.TryUse; Weapon.TryUse | ItemUseTests; 9.4 | Distinct Behavior |
+| AGB-NFR-001 | Implemented | Program.Main; ICommand | Console integration tests; 9.1 | Text Interface |
+| AGB-NFR-002 | Implemented | ICommand implementations; Program.Main | CommandDispatchTests, GrueCommandTests; 9.4 | Clear Feedback |
+| AGB-NFR-003 | Implemented | Program.NormalizeInput; ICommand.HasValidArguments; UseCommand.TryParseArguments | InputTests, CommandDispatchTests, ItemUseTests; 9.4 | Robust Input Handling |
+| AGB-NFR-004 | Implemented | Program.Main deterministic setup; xUnit console command sequences | GrueCommandTests; GDD 9.1–9.6 | Deterministic Demonstration |
+| AGB-NFR-005 | Implemented | AdventureGame.sln; README.MD; src and tests projects | Clean local clone restore, build, test, run and publish | Buildability |
+| AGB-NFR-006 | Implemented | ICommand.DescribeInterruptedAttempt; Program.Main | GrueCommandTests; 9.2 | Context-Sensitive Narrative Feedback |
 
 ## Lesson 01
 
