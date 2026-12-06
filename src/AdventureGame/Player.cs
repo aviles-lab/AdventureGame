@@ -5,6 +5,16 @@ namespace AdventureGame;
 public class Player
 {
     public Room CurrentRoom { get; private set; }
+    private readonly List<Room> _observedRooms = new();
+    public IReadOnlyList<Room> ObservedRooms => _observedRooms.AsReadOnly();
+
+    public void ObserveCurrentRoom()
+    {
+        if (!_observedRooms.Contains(CurrentRoom))
+        {
+            _observedRooms.Add(CurrentRoom);
+        }
+    }
 
     public Player(Room startingRoom)
     {

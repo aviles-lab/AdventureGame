@@ -8,7 +8,7 @@ public class Program
     public const string QUIT = "QUIT";
     private const string CommandHelp =
         "GO <direction>, LOOK, TAKE <item>, DROP <item>, INVENTORY, USE <item> [ON <target>], " +
-        "OPEN <object>, INTERACT <object>, QUIT.";
+        "OPEN <object>, INTERACT <object>, MAP, QUIT.";
 
     public static void Main()
     {
@@ -82,7 +82,8 @@ public class Program
             new InventoryCommand(),
             new UseCommand(),
             new OpenCommand(),
-            new InteractCommand()
+            new InteractCommand(),
+            new MapCommand()
         };
 
         while (true)
@@ -174,6 +175,7 @@ public class Program
             return;
         }
 
+        player.ObserveCurrentRoom();
         Room room = player.CurrentRoom;
         Console.WriteLine($"{room.Name}: {room.Description}");
         Console.WriteLine($"  {NORTH}: {room.North?.Name ?? "(none)"}");
