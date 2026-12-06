@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{98309F38-0E6A-4963-99B6-9F82807BC955}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventureGame", "src\AdventureGame\AdventureGame.csproj", "{DAA23BBA-36E4-47E7-B41A-6F4088D4D353}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{B52EC79B-5B69-46A5-97C4-C3F71A26773F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventureGame.Tests", "tests\AdventureGame.Tests\AdventureGame.Tests.csproj", "{13805BED-7D4D-452A-9840-33BAF0E410B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DAA23BBA-36E4-47E7-B41A-6F4088D4D353}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAA23BBA-36E4-47E7-B41A-6F4088D4D353}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAA23BBA-36E4-47E7-B41A-6F4088D4D353}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAA23BBA-36E4-47E7-B41A-6F4088D4D353}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13805BED-7D4D-452A-9840-33BAF0E410B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13805BED-7D4D-452A-9840-33BAF0E410B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13805BED-7D4D-452A-9840-33BAF0E410B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13805BED-7D4D-452A-9840-33BAF0E410B5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DAA23BBA-36E4-47E7-B41A-6F4088D4D353} = {98309F38-0E6A-4963-99B6-9F82807BC955}
+		{13805BED-7D4D-452A-9840-33BAF0E410B5} = {B52EC79B-5B69-46A5-97C4-C3F71A26773F}
+	EndGlobalSection
+EndGlobal
