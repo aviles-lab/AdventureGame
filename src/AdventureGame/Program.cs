@@ -6,13 +6,20 @@ namespace AdventureGame;
 public class Program
 {
     public const string QUIT = "QUIT";
+    private const string CommandHelp =
+        "GO <direction>, LOOK, TAKE <item>, DROP <item>, INVENTORY, USE <item> [ON <target>], " +
+        "OPEN <object>, INTERACT <object>, QUIT.";
+
     public static void Main()
     {
         Room entrance = new Room("Entrance", "A dry stone chamber with daylight spilling through the doorway.");
         Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
         Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
 
+        Room alcove = new Room("Alcove", "An alcove with empty niches.", false);
+
         entrance.Connect(EAST, gallery);
+        archive.Connect(EAST, alcove);
         gallery.Connect(NORTH, archive);
 
         Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
@@ -32,6 +39,10 @@ public class Program
         Door ironDoor = new Door("Iron Door", ironKey);
         archive.PlaceItem(ironKey);
         gallery.AttachDoor(EAST, ironDoor);
+
+        Room pantry = new Room("Pantry", "Shelves of empty clay jars.");
+        storage.Connect(SOUTH, pantry);
+        storage.AttachDoor(SOUTH, new Door("Wooden Door"));
 
         Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
         Lever lever = new Lever("Lever", storage, workshop, NORTH);
@@ -57,8 +68,8 @@ public class Program
 
         Player player = new Player(entrance);
 
-        Console.WriteLine("Adventure Game — Movement Lab");
-        Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item>, {DROP} <item>, {INVENTORY}, {QUIT}.");
+        Console.WriteLine("Adventure Game — The Lost Relic");
+        Console.WriteLine($"Commands: {CommandHelp}");
 
         ShowRoom(player);
 
@@ -81,8 +92,7 @@ public class Program
 
             if (normalized.Length == 0)
             {
-                Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {INVENTORY}, or {QUIT}.");
+                Console.WriteLine($"Enter a command. {CommandHelp}");
                 continue;
             }
 
@@ -106,8 +116,7 @@ public class Program
 
             if (selected is null)
             {
-                Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-                    $"{DROP} <item name>, {INVENTORY}, or {QUIT}.");
+                Console.WriteLine($"Unknown command. {CommandHelp}");
                 continue;
             }
 
