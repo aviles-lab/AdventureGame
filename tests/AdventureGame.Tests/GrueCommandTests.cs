@@ -12,7 +12,7 @@ public class ConsoleIoCollection
 [Collection("Console I/O")]
 public class GrueCommandTests
 {
-    private static string Play(params string[] commands)
+    internal static string Play(params string[] commands)
     {
         TextReader originalInput = Console.In;
         TextWriter originalOutput = Console.Out;
