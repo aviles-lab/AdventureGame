@@ -122,3 +122,18 @@ Observed verification on .NET 8: 74 xUnit tests and 2 console scenarios passed.
 | AGB-FR-005–006; AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Implemented at this checkpoint |
 | AGB-RULE-003; AGB-NFR-002–003 | Player condition and clear encounter messages | Partial at this checkpoint |
 | AGB-NFR-005 | Existing source project, test project, and run instructions | Partial at this checkpoint |
+
+## Lesson 09
+
+Observed verification on .NET 8: 85 xUnit tests and 1 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-012 | `Item.TryUse`, `UseCommand.Execute`, Player inventory selection | Implemented at this checkpoint |
+| AGB-FR-013 | Lamp, Potion, and Weapon overrides; Player recovery | Implemented at this checkpoint |
+| AGB-FR-020 | `Weapon.TryUse`, `Room.RemoveGoblin`, existing `FindGuard`, `Player.TryMove` | Implemented at this checkpoint |
+| AGB-FR-006–007 | Existing Grue check, Lamp exception, Lamp override | Implemented at this checkpoint |
+| AGB-FR-009–011; AGB-RULE-001–002 | Room placements and Player TAKE/DROP/consumption | Implemented at this checkpoint |
+| AGB-RULE-003–005 | Player and Goblin state transitions; base fallback and overrides | Implemented at this checkpoint |
+| AGB-NFR-002–004 | USE feedback; automated and manual scenarios | Partial at this checkpoint |
+| AGB-NFR-005 | Cumulative source and build instructions | Partial at this checkpoint |
