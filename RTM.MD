@@ -77,3 +77,19 @@ Observed verification on .NET 8: 46 xUnit tests and 3 console scenarios passed.
 | AGB-FR-012-013; AGB-RULE-004-005 | USE grammar and *Lamp*‑specific operation | Partial at this checkpoint |
 | AGB-NFR-002-003, AGB-NFR-006 | USE feedback and `DescribeInterruptedAttempt` | Partial at this checkpoint |
 | AGB-NFR-005 | Existing application and test solution | Partial at this checkpoint |
+
+## Lesson 06
+
+Observed verification on .NET 8: 55 xUnit tests and 3 console scenarios passed.
+
+| GDD reference | Implementation at this checkpoint | Scope |
+|---|---|---|
+| AGB-FR-001–004 | Storage connection, Door association, `Player.TryMove` | Implemented at this checkpoint |
+| AGB-FR-014 | `Door.IsLocked`, `Door.IsOpen`, guarded `TryOpen` | Partial at this checkpoint |
+| AGB-FR-015 | Compatible Item reference, `Door.TryOpen`, `OpenCommand` | Partial at this checkpoint |
+| AGB-FR-016 | Unlocked and repeated Door opening | Partial at this checkpoint |
+| AGB-FR-005–007 | Existing `HasLight`, Lamp, command-start hazard | Implemented at this checkpoint |
+| AGB-RULE-001–003 | Existing item transfers, shared Door instance, guarded state | Implemented at this checkpoint |
+| AGB-RULE-004 | `OpenCommand` ordinary target lookup and Door failures | Partial at this checkpoint |
+| AGB-NFR-002–003, AGB-NFR-006 | OPEN feedback, grammar and interrupted-attempt narration | Partial at this checkpoint |
+| AGB-NFR-005 | Existing source and test projects | Partial at this checkpoint |

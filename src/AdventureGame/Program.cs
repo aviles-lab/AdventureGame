@@ -26,6 +26,13 @@ public class Program
         Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
         gallery.PlaceItem(lamp);
 
+        Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
+        gallery.Connect(EAST, storage);
+        Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
+        Door ironDoor = new Door("Iron Door", ironKey);
+        archive.PlaceItem(ironKey);
+        gallery.AttachDoor(EAST, ironDoor);
+
         Player player = new Player(entrance);
 
         Console.WriteLine("Adventure Game — Movement Lab");
@@ -40,7 +47,8 @@ public class Program
             new TakeCommand(),
             new DropCommand(),
             new InventoryCommand(),
-            new UseCommand()
+            new UseCommand(),
+            new OpenCommand()
         };
 
         while (true)
@@ -131,6 +139,16 @@ public class Program
         {
             string itemList = string.Join(", ", room.Items.Select(item => item.Name));
             Console.WriteLine($"  Items: {itemList}");
+        }
+
+        foreach (string direction in new[] { NORTH, SOUTH, EAST, WEST })
+        {
+            Door? door = room.GetDoor(direction);
+            if (door is not null)
+            {
+                string state = door.IsOpen ? "open" : door.IsLocked ? "locked" : "closed";
+                Console.WriteLine($"  {direction} door: {door.Name} ({state})");
+            }
         }
     }
 
