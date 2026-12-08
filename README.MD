@@ -7,15 +7,13 @@ A C# console game developed through lessons 01–10 of the COMP2400 Adventure Ga
 Install Git and the .NET 8 SDK. From a clean checkout, run:
 
 ```text
-git clone <public GitHub repository URL>
+git clone https://github.com/aviles-lab/AdventureGame.git
 cd AdventureGame
 dotnet restore
 dotnet build
 dotnet test
 dotnet run --project src/AdventureGame
 ```
-
-Replace the URL with the submission repository URL. If the repository has a different name, use its checkout directory in the second command.
 
 For a framework-dependent deployment:
 
