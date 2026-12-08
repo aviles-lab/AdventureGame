@@ -1,4 +1,4 @@
-# Adventure Game — The Lost Relic
+# Adventure Game
 
 A C# console game developed through lessons 01–10 of the COMP2400 Adventure Game capstone. Find the lost relic and survive the dungeon. The project uses the instructor's guided lesson examples and adds the baseline routes and optional `MAP` command.
 
